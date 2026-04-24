@@ -1,0 +1,73 @@
+/* App.css */
+
+:root {
+  --admin-red: #dc2626;
+  --admin-red-hover: #b91c1c;
+  --dark-navy: #0f172a;
+  --panel-slate: #1e293b;
+  --text-primary: #f8fafc;
+  --text-muted: #64748b;
+}
+
+/* --- Smooth Message Entrance --- */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-in {
+  animation: slideInUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* --- Optimized Custom Scrollbar --- */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--admin-red);
+}
+
+/* --- Glassmorphism & Blurs --- */
+.backdrop-blur-xl {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* --- Input & Interaction States --- */
+input::placeholder {
+  color: #475569;
+  font-style: italic;
+}
+
+/* --- Typing Indicator Animation --- */
+@keyframes dot-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+
+.animate-bounce {
+  animation: dot-bounce 0.8s infinite ease-in-out;
+}
+
+/* --- Mobile Responsive Fixes --- */
+@media (max-width: 768px) {
+  .px-10 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+  .p-10 { padding: 1.5rem !important; }
+  nav { width: 4rem !important; }
+}
